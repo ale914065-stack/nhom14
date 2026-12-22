@@ -681,7 +681,15 @@ def build_realistic_benchmark_batch(
         test that NAM-PM merges true duplicates WITHOUT falsely merging sibling SKUs!
     """
     rng = random.Random(seed)
-    vn_items = [it for it in engine.catalog_items if it["category"] != "extension_clip"]
+    vn_items = [
+        it
+        for it in engine.catalog_items
+        if it.get("category") not in ("extension_clip", "live_ingested")
+        and it.get("image_path")
+        and it.get("alt_image_path")
+        and Path(it["image_path"]).is_file()
+        and Path(it["alt_image_path"]).is_file()
+    ]
     if not vn_items:
         return []
 
@@ -944,7 +952,15 @@ def build_sample_csv_bytes(engine: Any) -> bytes:
     with real catalog images, prices, typos/spam, sibling SKUs like SHD6011 vs SHD6015 & CeraVe)
     so users can inspect in Excel and upload directly to test batch deduplication!"""
     rows = []
-    vn_items = [it for it in engine.catalog_items if it["category"] != "extension_clip"]
+    vn_items = [
+        it
+        for it in engine.catalog_items
+        if it.get("category") not in ("extension_clip", "live_ingested")
+        and it.get("image_path")
+        and it.get("alt_image_path")
+        and Path(it["image_path"]).is_file()
+        and Path(it["alt_image_path"]).is_file()
+    ]
 
     def find_kw(kw: str) -> Optional[Dict[str, Any]]:
         return next((it for it in vn_items if kw in it["title"].lower()), None)

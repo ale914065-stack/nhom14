@@ -34,21 +34,36 @@ def _pil_to_png_bytes(img) -> bytes:
 
 @pytest.fixture(scope="module")
 def e2e_client():
-    """Boot the assembled FastAPI app with an isolated temporary LiveDataLake so tests stay clean & repeatable."""
+    """Boot the assembled FastAPI app with an isolated temporary LiveDataLake & clean base weights."""
     with tempfile.TemporaryDirectory() as td:
         eng = web_app_mod.get_engine()
         orig_lake = eng.lake
         orig_clips = list(eng.clips)
+        orig_sync_enabled = eng.cloud_sync.enabled
+        orig_model_state = {k: v.detach().cpu().clone() for k, v in eng.nampm_model.state_dict().items()}
+        orig_version = eng.model_version
+        orig_temp = eng.temperature
+
+        eng.cloud_sync.enabled = False
+        if web_app_mod.V2_BASE_CKPT.exists():
+            ck = torch.load(web_app_mod.V2_BASE_CKPT, map_location=eng.device, weights_only=False)
+            eng.nampm_model.load_state_dict(ck["state_dict"])
+            eng.nampm_model.eval()
+            eng.model_version = "M8_NAM_PM_v2"
+            eng.temperature = float(eng.nampm_model.temperature.item())
+
         eng.lake = LiveDataLake(lake_dir=Path(td) / "lake", versions_dir=Path(td) / "vers")
         client = TestClient(web_app_mod.app)
         yield client, eng
-        # Restore clean production state & base model weights after E2E suite
-        try:
-            client.post("/api/learning/rollback", json={"version_id": "base"})
-        except Exception:
-            pass
+
+        # Restore original production state & live model weights without mutating disk/cloud
+        eng.nampm_model.load_state_dict({k: v.to(eng.device) for k, v in orig_model_state.items()})
+        eng.nampm_model.eval()
+        eng.model_version = orig_version
+        eng.temperature = orig_temp
         eng.lake = orig_lake
         eng.clips = orig_clips
+        eng.cloud_sync.enabled = orig_sync_enabled
 
 
 def test_e2e_health_ui_and_vram_budget(e2e_client):
