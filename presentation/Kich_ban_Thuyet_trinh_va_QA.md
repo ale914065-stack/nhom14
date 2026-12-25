@@ -3,18 +3,17 @@
 **Đề tài:** Nghiên cứu mô hình đối khớp sản phẩm đa phương thức thích nghi với nhiễu dữ liệu trong thương mại điện tử (**NAM-PM v2.5**)  
 **Nhóm 14 — Học phần Học máy (ICTU 2026) — GVHD: TS. Trần Quang Quý**  
 **Bố cục slide:** 22 Slide chuẩn phông ICTU (`Phông pp-ictu.pptx`), **mỗi thành viên lên đúng 1 lượt liên mạch** (chỉ chuyển mic đúng 3 lần).  
-**Tổng thời lượng đề xuất:** ~15 phút thuyết trình + 3 phút Demo trực tiếp + Q&A.
 
 ---
 
 ## PHẦN 1: PHÂN CÔNG 4 LƯỢT THUYẾT TRÌNH NỐI TIẾP (22 SLIDE)
 
-| Lượt | Thành viên | MSSV | Slide liền mạch | Thời lượng | Trọng tâm cần nắm chắc | Câu Q&A phụ trách |
-| :---: | :--- | :---: | :---: | :---: | :--- | :---: |
-| **Lượt 1** | **Dương Công Lực** | `DTC235200479` | **Slide 1 – 7** *(bìa + lộ trình + Phần 1)* | ~4 phút | Đặt vấn đề, 4 dạng nhiễu, CLIP/GMU/SCE, kiến trúc lõi QCA-Gate & **nâng cấp 5 tầng NAM-PM v2.5** | Câu **3, 5, 11, 12** |
-| **Lượt 2** | **Lê Thanh An** *(Trưởng nhóm)* | `DTC235200003` | **Slide 8 – 12** *(Phần 2)* | ~3,5 phút | Kiểm toán 0% rò rỉ (loại 33 mã trùng ABO), benchmark 8 mô hình (95% CI), Stress-test 0%→50% & biểu đồ **QCA-Gate** | Câu **1, 2, 4** |
-| **Lượt 3** | **Lê Mạnh Thắng** | `DTC235200866` | **Slide 13 – 16** *(Phần 3)* | ~3 phút | Nhiễu nhãn 0%→30% (+3,47%), phân tích lỗi & 4 Case Studies, Lazada VN Zero-Shot & **8 miền OOD v2.5** (`F1 0,9841`) | Câu **6, 7, 8, 9** |
-| **Lượt 4** | **Nguyễn Tuấn Vũ** | `DTC235200996` | **Slide 17 – 22 + Demo** *(Phần 4)* | ~4,5 phút + Demo | Web Workbench & Gom cụm, Extension Shopee/Lazada `v2.3`, Tự học liên tục, Tiến độ 5 GĐ, Kết luận & **chạy Demo trực tiếp** | Câu **9, 10, 12** |
+| Lượt | Thành viên | MSSV | Slide liền mạch | Trọng tâm cần nắm chắc | Câu Q&A phụ trách |
+| :---: | :--- | :---: | :---: | :--- | :---: |
+| **Lượt 1** | **Dương Công Lực** | `DTC235200479` | **Slide 1 – 7** *(bìa + lộ trình + Phần 1)* | Đặt vấn đề, 4 dạng nhiễu, CLIP/GMU/SCE, kiến trúc lõi QCA-Gate & **nâng cấp 5 tầng NAM-PM v2.5** | Câu **3, 5, 11, 12** |
+| **Lượt 2** | **Lê Thanh An** *(Trưởng nhóm)* | `DTC235200003` | **Slide 8 – 12** *(Phần 2)* | Kiểm toán 0% rò rỉ (loại 33 mã trùng ABO), benchmark 8 mô hình (95% CI), Stress-test 0%→50% & biểu đồ **QCA-Gate** | Câu **1, 2, 4** |
+| **Lượt 3** | **Lê Mạnh Thắng** | `DTC235200866` | **Slide 13 – 16** *(Phần 3)* | Nhiễu nhãn 0%→30% (+3,47%), phân tích lỗi & 4 Case Studies, Lazada VN Zero-Shot & **8 miền OOD v2.5** (`F1 0,9841`) | Câu **6, 7, 8, 9** |
+| **Lượt 4** | **Nguyễn Tuấn Vũ** | `DTC235200996` | **Slide 17 – 22 + Demo** *(Phần 4)* | Web Workbench & Gom cụm, Extension Shopee/Lazada `v2.3`, Tự học liên tục, Tiến độ 5 GĐ, Kết luận & **chạy Demo trực tiếp** | Câu **9, 10, 12** |
 
 ### Câu nối chuyển mic giữa 4 lượt
 - **Lực kết thúc Slide 7 → gọi An:** *"Đó là toàn bộ thiết kế kiến trúc từ NAM-PM lõi đến bản nâng cấp 5 tầng v2.5. Sau đây bạn **Lê Thanh An** sẽ trình bày Phần 2: kiểm toán dữ liệu và các bài Stress-test nhiễu đầu vào."*
@@ -24,7 +23,7 @@
 
 ---
 
-## PHẦN 2: KỊCH BẢN CHẠY DEMO TRỰC TIẾP NAM-PM v2.5 (3 PHÚT)
+## PHẦN 2: KỊCH BẢN CHẠY DEMO TRỰC TIẾP NAM-PM v2.5
 
 1. **Chuẩn bị trước giờ bảo vệ 5 phút:** Bấm đúp `Mo_App_ThucTe_Nhom14.bat` (mở sẵn `http://127.0.0.1:8000`) và mở sẵn 1 tab tìm kiếm Shopee đã cài `chrome_extension` bản mới.
 2. **Màn 1 — So sánh cặp 1-vs-1 (chứng minh QCA-Gate):**

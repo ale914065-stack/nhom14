@@ -174,7 +174,6 @@ def _add_section_divider(
     presenter_name: str,
     mssv: str,
     role_str: str,
-    duration: str,
     agenda_items: List[str],
     accent: RGBColor,
     tint: RGBColor,
@@ -200,9 +199,10 @@ def _add_section_divider(
 
     # Left colored presenter panel
     _add_rect(slide, 0.45, 0.80, 3.20, 3.98, fill=accent, line=None, rounded=False)
-    tb_l = slide.shapes.add_textbox(Inches(0.72), Inches(1.12), Inches(2.66), Inches(3.38))
+    tb_l = slide.shapes.add_textbox(Inches(0.72), Inches(1.18), Inches(2.66), Inches(3.22))
     tf_l = tb_l.text_frame
     tf_l.word_wrap = True
+    tf_l.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf_l.margin_left = tf_l.margin_right = tf_l.margin_top = tf_l.margin_bottom = 0
 
     p_tag = tf_l.paragraphs[0]
@@ -241,25 +241,12 @@ def _add_section_divider(
     r_name.font.color.rgb = WHITE
 
     p_id = tf_l.add_paragraph()
-    p_id.space_after = PptPt(18)
+    p_id.space_after = PptPt(0)
     r_id = p_id.add_run()
     r_id.text = f"MSSV: {mssv}\n{role_str}"
     r_id.font.name = FONT_MAIN
     r_id.font.size = PptPt(11.0)
     r_id.font.color.rgb = RGBColor(240, 246, 252)
-
-    _add_pill(
-        slide,
-        0.72,
-        4.04,
-        2.10,
-        0.40,
-        f"⏱  {duration}",
-        fill=WHITE,
-        fg=accent,
-        font_sz=10.5,
-        bold=True,
-    )
 
     # Right white agenda panel
     _add_rect(slide, 3.65, 0.80, 5.90, 3.98, fill=WHITE, line=GREY_LINE, line_pt=1.0, rounded=False)
@@ -576,7 +563,7 @@ def build_pptx() -> Path:
 
     _set_notes(
         s1,
-        "[Lượt 1 — Dương Công Lực mở đầu — 30 giây]\n"
+        "[Lượt 1 — Dương Công Lực mở đầu]\n"
         "Em xin kính chào thầy TS. Trần Quang Quý và các bạn. Hôm nay Nhóm 14 xin trình bày báo cáo đồ án Học máy: "
         "'Nghiên cứu mô hình đối khớp sản phẩm đa phương thức thích nghi với nhiễu dữ liệu trong thương mại điện tử' — "
         "hệ thống NAM-PM v2.5. Bài báo cáo được chia làm 4 phần nối tiếp, mỗi thành viên sẽ lên trình bày trọn vẹn 1 phần của mình.",
@@ -589,7 +576,7 @@ def build_pptx() -> Path:
         prs,
         "Nội dung báo cáo & Phân công 4 lượt nối tiếp (Nhóm 14)",
         notes=(
-            "[Lượt 1 — Dương Công Lực giới thiệu bố cục — 30 giây]\n"
+            "[Lượt 1 — Dương Công Lực giới thiệu bố cục]\n"
             "Mỗi thành viên của Nhóm 14 sẽ lên trình bày đúng 1 lượt liên mạch từ đầu đến cuối:\n"
             "- Phần 1 (Slide 3–7): Em là Dương Công Lực — Đặt vấn đề và kiến trúc NAM-PM v2.5.\n"
             "- Phần 2 (Slide 8–12): Bạn Lê Thanh An (Trưởng nhóm) — Kiểm toán dữ liệu và Stress-test nhiễu đầu vào.\n"
@@ -599,20 +586,20 @@ def build_pptx() -> Path:
     )
 
     team_cards = [
-        ("LƯỢT 1", "Dương Công Lực", "DTC235200479 · Thành viên", "Slide 3 – 7", "~4 phút",
+        ("LƯỢT 1", "Dương Công Lực", "DTC235200479 · Thành viên", "Slide 3 – 7",
          ["Đặt vấn đề & 4 dạng nhiễu", "Cơ sở lý thuyết CLIP", "Kiến trúc lõi QCA-Gate", "Nâng cấp v2.5 (5 tầng)"],
          ICTU_BLUE, ICTU_LIGHT),
-        ("LƯỢT 2", "Lê Thanh An", "DTC235200003 · Trưởng nhóm", "Slide 8 – 12", "~3,5 phút",
+        ("LƯỢT 2", "Lê Thanh An", "DTC235200003 · Trưởng nhóm", "Slide 8 – 12",
          ["Dữ liệu & 0% rò rỉ", "So sánh 8 mô hình (CI)", "Stress-test 0% → 50%", "Hành vi cổng QCA-Gate"],
          ICTU_GREEN, GREEN_TINT),
-        ("LƯỢT 3", "Lê Mạnh Thắng", "DTC235200866 · Thành viên", "Slide 13 – 16", "~3 phút",
+        ("LƯỢT 3", "Lê Mạnh Thắng", "DTC235200866 · Thành viên", "Slide 13 – 16",
          ["Chống nhiễu nhãn 30%", "Phân tích lỗi & 4 Case", "Sàn Lazada VN 2024", "8 miền OOD chống học vẹt"],
          ICTU_GOLD, GOLD_TINT),
-        ("LƯỢT 4", "Nguyễn Tuấn Vũ", "DTC235200996 · Thành viên", "Slide 17 – 22", "~4,5 phút",
+        ("LƯỢT 4", "Nguyễn Tuấn Vũ", "DTC235200996 · Thành viên", "Slide 17 – 22",
          ["Web Workbench & Gom cụm", "Extension v2.3 & Tự học", "Tiến độ 5 giai đoạn", "Kết luận + Demo sống"],
          ICTU_MID, ICTU_LIGHT),
     ]
-    for i, (turn, name, sub, srange, dur, items, acc, tint) in enumerate(team_cards):
+    for i, (turn, name, sub, srange, items, acc, tint) in enumerate(team_cards):
         lx = 0.42 + i * 2.34
         _add_rect(s2, lx, 0.80, 2.16, 3.44, fill=WHITE, line=acc, line_pt=1.2, rounded=False)
         _add_rect(s2, lx, 0.80, 2.16, 0.42, fill=acc, line=None, rounded=False)
@@ -649,27 +636,26 @@ def build_pptx() -> Path:
 
         _add_rect(s2, lx + 0.18, 1.98, 1.80, 0.03, fill=GREY_LINE, line=None, rounded=False)
 
-        tb_b = s2.shapes.add_textbox(Inches(lx + 0.14), Inches(2.10), Inches(1.88), Inches(1.52))
+        tb_b = s2.shapes.add_textbox(Inches(lx + 0.14), Inches(2.14), Inches(1.88), Inches(1.90))
         tf_b = tb_b.text_frame
         tf_b.word_wrap = True
         tf_b.margin_left = tf_b.margin_right = tf_b.margin_top = tf_b.margin_bottom = 0
         for idx, it in enumerate(items):
             pi = tf_b.paragraphs[0] if idx == 0 else tf_b.add_paragraph()
-            pi.space_after = PptPt(9)
+            pi.space_after = PptPt(13)
             ri = pi.add_run()
             ri.text = f"•  {it}"
             ri.font.name = FONT_MAIN
-            ri.font.size = PptPt(10.2)
+            ri.font.size = PptPt(10.5)
             ri.font.color.rgb = DARK
 
-        _add_pill(s2, lx + 0.34, 3.74, 1.48, 0.34, f"⏱  {dur}", fill=tint, fg=acc, font_sz=9.8)
         if i < 3:
             _add_arrow_right(s2, lx + 2.18, 2.38, 0.15, 0.22, color=ICTU_MID)
 
     _add_pill(
         s2, 0.42, 4.42, 9.16, 0.44,
-        "Tổng thời lượng:  ~15 phút thuyết trình (4 lượt nối tiếp)  +  3 phút Demo trực tiếp  +  Hỏi đáp (Q&A)",
-        fill=ICTU_LIGHT, fg=ICTU_BLUE, font_sz=10.8,
+        "Bố cục trình bày:  4 lượt nối tiếp (mỗi thành viên trình bày trọn vẹn 1 phần)  ·  Demo trực tiếp  ·  Hỏi đáp (Q&A)",
+        fill=ICTU_LIGHT, fg=ICTU_BLUE, font_sz=10.5,
     )
 
     # ==================================================================
@@ -679,7 +665,7 @@ def build_pptx() -> Path:
     _add_section_divider(
         prs, "01",
         "Đặt vấn đề, Cơ sở lý thuyết\n& Kiến trúc đề xuất NAM-PM v2.5",
-        "Dương Công Lực", "DTC235200479", "Thành viên · Kiến trúc lõi", "~4 phút",
+        "Dương Công Lực", "DTC235200479", "Thành viên · Kiến trúc lõi",
         [
             "Đặt vấn đề & 4 dạng nhiễu thực tế trên TMĐT",
             "Cơ sở lý thuyết nền tảng (CLIP, GMU, SCE)",
@@ -687,7 +673,7 @@ def build_pptx() -> Path:
             "Nâng cấp kiến trúc thực chiến NAM-PM v2.5 (5 tầng)",
         ],
         ICTU_BLUE, ICTU_LIGHT,
-        notes="[Dương Công Lực — 15 giây]\nEm xin phép bắt đầu Phần 1: Đặt vấn đề, nền tảng lý thuyết và thiết kế kiến trúc NAM-PM v2.5.",
+        notes="[Dương Công Lực]\nEm xin phép bắt đầu Phần 1: Đặt vấn đề, nền tảng lý thuyết và thiết kế kiến trúc NAM-PM v2.5.",
     )
 
     # Slide 4: Đặt vấn đề & 4 dạng nhiễu TMĐT
@@ -696,7 +682,7 @@ def build_pptx() -> Path:
         "1.1. Đặt vấn đề & 4 dạng nhiễu thực tế TMĐT",
         BADGE_P1, ICTU_BLUE,
         notes=(
-            "[Dương Công Lực — 1 phút]\n"
+            "[Dương Công Lực]\n"
             "Trên Shopee, Lazada, Amazon, cùng 1 sản phẩm vật lý bị hàng chục shop đăng với ảnh đóng khung khuyến mãi, ảnh mờ, "
             "tiêu đề spam SEO, thiếu chữ hoặc gán nhãn sai. Ghép nối tĩnh giữ trọng số cố định nên chỉ cần 1 kênh bẩn là kéo sai cả cặp. "
             "Nhóm mô phỏng trực tiếp 4 dạng nhiễu này lên pixel ảnh RGB và chuỗi tiêu đề gốc (không cộng nhiễu giả lên vector)."
@@ -741,7 +727,7 @@ def build_pptx() -> Path:
         "1.2. Cơ sở lý thuyết nền tảng",
         BADGE_P1, ICTU_BLUE,
         notes=(
-            "[Dương Công Lực — 55 giây]\n"
+            "[Dương Công Lực]\n"
             "Đề tài kế thừa 3 trụ cột khoa học: (1) Không gian chung 512 chiều CLIP (Radford et al., ICML 2021) và chưng cất đa ngôn ngữ "
             "cho tiếng Việt (Reimers & Gurevych, EMNLP 2020); (2) Hợp nhất có cổng GMU, Trusted Multi-View và Modality Dropout để trọng số "
             "tự thay đổi theo từng mẫu; (3) Symmetric Cross-Entropy và Early-Learning để không ghi nhớ nhãn sai."
@@ -784,7 +770,7 @@ def build_pptx() -> Path:
         "1.3. Kiến trúc lõi NAM-PM & Cơ chế QCA-Gate",
         BADGE_P1, ICTU_BLUE,
         notes=(
-            "[Dương Công Lực — 1 phút]\n"
+            "[Dương Công Lực]\n"
             "Kiến trúc lõi NAM-PM tính 12 tín hiệu chất lượng nội tại không cần nhãn (6 ảnh: Laplacian mờ, bão hòa viền 18% bắt banner, "
             "ảnh phẳng...; 6 chữ: tỷ lệ spam SEO, độ dài, mã số...). Bộ cổng QCA-Gate đọc 34 đặc trưng chẩn đoán để sinh trọng số mềm "
             "(g_img, g_txt) và cổng cầu nối g_cross, huấn luyện với Modality Dropout (28% ảnh + 28% chữ) cùng hàm mất mát NAM-Loss."
@@ -806,7 +792,7 @@ def build_pptx() -> Path:
         "1.4. Nâng cấp thực chiến: Kiến trúc NAM-PM v2.5 (5 tầng)",
         BADGE_P1, ICTU_BLUE,
         notes=(
-            "[Dương Công Lực — 1 phút + Chuyển lời sang Lê Thanh An]\n"
+            "[Dương Công Lực — Chuyển lời sang Lê Thanh An]\n"
             "Khi triển khai thực tế lên Shopee/Lazada, nhóm tiếp tục nâng cấp lên NAM-PM v2.5 gồm 5 tầng: bổ sung RapidOCR đọc chữ bao bì "
             "khi tiêu đề toàn spam, Cross-Encoder mmarco-mMiniLMv2 so khớp từng từ chéo, rút gọn mạng NAM-PM v2 từ 1,13 triệu xuống 139 nghìn "
             "tham số để chống học vẹt, thêm bộ kiểm định Thương hiệu/SKU/Combo, và vòng lặp Tự học Liên tục có Diagonal Fisher EWC.\n"
@@ -876,7 +862,7 @@ def build_pptx() -> Path:
     _add_section_divider(
         prs, "02",
         "Kiểm toán dữ liệu\n& Stress-Test nhiễu đầu vào",
-        "Lê Thanh An", "DTC235200003", "Trưởng nhóm · Dữ liệu & Thực nghiệm", "~3,5 phút",
+        "Lê Thanh An", "DTC235200003", "Trưởng nhóm · Dữ liệu & Thực nghiệm",
         [
             "Bộ dữ liệu ABO / Lazada VN & Kiểm toán 0% rò rỉ",
             "So sánh 8 mô hình trên tập sạch (95% Bootstrap CI)",
@@ -884,7 +870,7 @@ def build_pptx() -> Path:
             "Điểm nhấn: Cơ chế tự đảo trọng số của QCA-Gate",
         ],
         ICTU_GREEN, GREEN_TINT,
-        notes="[Lê Thanh An — 15 giây]\nCảm ơn bạn Lực. Tiếp theo em xin trình bày Phần 2: Quy trình kiểm toán dữ liệu chống rò rỉ và các thực nghiệm nhiễu đầu vào.",
+        notes="[Lê Thanh An]\nCảm ơn bạn Lực. Tiếp theo em xin trình bày Phần 2: Quy trình kiểm toán dữ liệu chống rò rỉ và các thực nghiệm nhiễu đầu vào.",
     )
 
     # Slide 9: Bộ dữ liệu thực nghiệm & Kiểm toán 0% rò rỉ
@@ -893,7 +879,7 @@ def build_pptx() -> Path:
         "2.1. Bộ dữ liệu thực nghiệm & Kiểm toán 0% rò rỉ",
         BADGE_P2, ICTU_GREEN,
         notes=(
-            "[Lê Thanh An — 1 phút]\n"
+            "[Lê Thanh An]\n"
             "Nhóm tách dữ liệu theo item_id thay vì tách ngẫu nhiên theo cặp để tránh rò rỉ. Khi kiểm toán bộ ABO gốc, "
             "chúng em phát hiện và loại bỏ 33 item_id trùng giữa train và test, đưa độ giao thoa về đúng 0%. "
             "Ngoài 400 cặp Lazada VN Zero-Shot, ở bản v2.5 nhóm mở rộng thêm kho 1.489 sản phẩm thật Lazada VN (25.508 cặp) để chống học vẹt."
@@ -931,7 +917,7 @@ def build_pptx() -> Path:
         "2.2. Kết quả 1: So sánh 8 mô hình trên tập sạch (95% CI)",
         BADGE_P2, ICTU_GREEN,
         notes=(
-            "[Lê Thanh An — 50 giây]\n"
+            "[Lê Thanh An]\n"
             "Trên 7.812 cặp kiểm thử sạch ABO, NAM-PM Full đạt F1 = 0,9643 (95% CI [0,9599; 0,9681]) và ROC-AUC = 0,9926, "
             "vượt có ý nghĩa thống kê toàn bộ các mô hình đơn phương thức và ghép nối tĩnh Naive Fusion (0,9533). "
             "Lưu ý TF-IDF (0,9901) chỉ cao trên ABO sạch vì tiêu đề vế phải trích nguyên cửa sổ từ vế trái — ra thực tế bị spam hay mất chữ sẽ gãy ngay."
@@ -958,7 +944,7 @@ def build_pptx() -> Path:
         "2.3. Kết quả 2: Stress-Test nhiễu đầu vào (0% → 50%)",
         BADGE_P2, ICTU_GREEN,
         notes=(
-            "[Lê Thanh An — 50 giây]\n"
+            "[Lê Thanh An]\n"
             "Ở cả 3 kịch bản nhiễu tăng dần từ 0% lên 50%, đường NAM-PM luôn nằm trên cùng và phẳng nhất. "
             "Tại mức 50% nhiễu hỗn hợp, Naive Fusion tụt còn 0,8835, trong khi NAM-PM giữ vững 0,9458 (+6,23% so với Naive "
             "và +3,52% so với đối chứng M4b Naive+NoiseAug) — chứng minh phần thắng đến trực tiếp từ kiến trúc QCA-Gate."
@@ -975,7 +961,7 @@ def build_pptx() -> Path:
         "2.4. Điểm nhấn: Tự điều chỉnh trọng số QCA-Gate",
         BADGE_P2, ICTU_GREEN,
         notes=(
-            "[Lê Thanh An — 55 giây + Chuyển lời sang Lê Mạnh Thắng]\n"
+            "[Lê Thanh An — Chuyển lời sang Lê Mạnh Thắng]\n"
             "Đây là biểu đồ chứng minh trực quan nhất: khi ảnh dính Banner khuyến mãi hoặc mất ảnh, QCA-Gate hạ trọng số ảnh xuống "
             "17,4%–17,6% và dồn 82,6% sang văn bản. Ngược lại khi tiêu đề bị Spam SEO hoặc thiếu chữ, cổng đẩy trọng số ảnh lên "
             "71,0%–91,7%, vượt Naive tới +30,02% F1 và vượt cả Image-Only nhờ Cross-Modal Bridge.\n"
@@ -994,7 +980,7 @@ def build_pptx() -> Path:
     _add_section_divider(
         prs, "03",
         "Chống nhiễu nhãn, Phân tích lỗi\n& Kiểm chứng 8 miền OOD Việt Nam",
-        "Lê Mạnh Thắng", "DTC235200866", "Thành viên · Đánh giá & Phân tích lỗi", "~3 phút",
+        "Lê Mạnh Thắng", "DTC235200866", "Thành viên · Đánh giá & Phân tích lỗi",
         [
             "Chống chịu nhiễu nhãn huấn luyện (0% → 30%)",
             "Phân tích lỗi & 4 Tình huống thực tế (Case Studies)",
@@ -1002,7 +988,7 @@ def build_pptx() -> Path:
             "Chống học vẹt trên 8 miền OOD hoàn toàn mới (v2.5)",
         ],
         ICTU_GOLD, GOLD_TINT,
-        notes="[Lê Mạnh Thắng — 15 giây]\nCảm ơn bạn An. Tiếp theo em xin trình bày Phần 3 về khả năng chịu nhiễu nhãn, phân tích các ca lỗi thực tế và kiểm chứng tổng quát hóa đa miền.",
+        notes="[Lê Mạnh Thắng]\nCảm ơn bạn An. Tiếp theo em xin trình bày Phần 3 về khả năng chịu nhiễu nhãn, phân tích các ca lỗi thực tế và kiểm chứng tổng quát hóa đa miền.",
     )
 
     # Slide 14: Chống chịu nhiễu nhãn huấn luyện 0% → 30%
@@ -1011,7 +997,7 @@ def build_pptx() -> Path:
         "3.1. Kết quả 3: Chống chịu nhiễu nhãn (0% → 30%)",
         BADGE_P3, ICTU_GOLD,
         notes=(
-            "[Lê Mạnh Thắng — 45 giây]\n"
+            "[Lê Mạnh Thắng]\n"
             "Khi đảo ngược ngẫu nhiên tới 30% nhãn tập Train (kết hợp 30% nhiễu đầu vào), Naive BCE suy giảm mạnh vì học thuộc nhãn sai. "
             "Nhờ Symmetric Cross-Entropy và Warmup Confidence Re-weighting sau 4 epoch đầu, NAM-PM giữ vững F1 = 0,9233 (+3,47% so với Naive BCE)."
         ),
@@ -1036,7 +1022,7 @@ def build_pptx() -> Path:
         "3.2. Phân tích lỗi & 4 Tình huống thực tế (Case Studies)",
         BADGE_P3, ICTU_GOLD,
         notes=(
-            "[Lê Mạnh Thắng — 55 giây]\n"
+            "[Lê Mạnh Thắng]\n"
             "NAM-PM tăng +5,79% ở cặp dương và +3,11% ở cặp khó cùng hãng. Trên 4 cặp thật, mô hình phục hồi hoàn hảo ảnh dính Banner "
             "(hạ ảnh còn 8%) và tiêu đề Spam SEO (đẩy ảnh 75%). Riêng ca lỗi trung thực số 4 ở bản v1 (Combo 3 chai vs 1 chai dầu xả) "
             "đã được nhóm khắc phục triệt để trong bản v2.5 bằng bộ kiểm định Brand / SKU / Combo kết hợp OCR bao bì."
@@ -1061,7 +1047,7 @@ def build_pptx() -> Path:
         "3.3. Kiểm chứng sàn Việt Nam & 8 miền OOD (v2.5)",
         BADGE_P3, ICTU_GOLD,
         notes=(
-            "[Lê Mạnh Thắng — 1 phút 10 giây + Chuyển lời sang Nguyễn Tuấn Vũ]\n"
+            "[Lê Mạnh Thắng — Chuyển lời sang Nguyễn Tuấn Vũ]\n"
             "Ngoài Zero-Shot Lazada VN 2024 (AUC 0,9099 vs Naive sụp 0,4586), nhóm chạy kiểm định nghiêm ngặt chống học vẹt cho bản v2.5: "
             "(1) Tách theo sản phẩm chưa từng thấy trên 1.489 SP Lazada VN: AUC đạt 0,9966, F1 = 0,9624; "
             "(2) Bỏ hẳn toàn bộ ngành hàng electronic khỏi Train (LOCO): v2.5 vẫn đạt F1 = 0,9315 (+9,05% so với v1); "
@@ -1102,7 +1088,7 @@ def build_pptx() -> Path:
     _add_section_divider(
         prs, "04",
         "Ứng dụng thực tế Shopee/Lazada,\nTự học Liên tục & Demo trực tiếp",
-        "Nguyễn Tuấn Vũ", "DTC235200996", "Thành viên · Ứng dụng & Demo", "~4,5 phút + Demo",
+        "Nguyễn Tuấn Vũ", "DTC235200996", "Thành viên · Ứng dụng & Demo",
         [
             "Web Workbench NAM-PM v2.5 & Gom cụm đa sàn",
             "Tiện ích Chrome Shopee/Lazada & Tự học Liên tục",
@@ -1110,7 +1096,7 @@ def build_pptx() -> Path:
             "Kết luận, hướng phát triển & Chạy Demo trực tiếp",
         ],
         ICTU_MID, ICTU_LIGHT,
-        notes="[Nguyễn Tuấn Vũ — 15 giây]\nCảm ơn bạn Thắng. Cuối cùng em xin trình bày Phần 4: Hệ thống ứng dụng thực tế NAM-PM v2.5 trên Shopee/Lazada, cơ chế tự học liên tục, tổng kết dự án và chạy Demo trực tiếp.",
+        notes="[Nguyễn Tuấn Vũ]\nCảm ơn bạn Thắng. Cuối cùng em xin trình bày Phần 4: Hệ thống ứng dụng thực tế NAM-PM v2.5 trên Shopee/Lazada, cơ chế tự học liên tục, tổng kết dự án và chạy Demo trực tiếp.",
     )
 
     # Slide 18: Web Workbench & Gom cụm đa sàn (REAL v2.5 screenshots!)
@@ -1119,7 +1105,7 @@ def build_pptx() -> Path:
         "4.1. Web Workbench NAM-PM v2.5 & Gom cụm đa sàn",
         BADGE_P4, ICTU_MID,
         notes=(
-            "[Nguyễn Tuấn Vũ — 1 phút]\n"
+            "[Nguyễn Tuấn Vũ]\n"
             "Đây là ảnh chụp thực tế Web Workbench NAM-PM v2.5 (FastAPI, mở 1 chạm qua Mo_App_ThucTe_Nhom14.bat). "
             "Bên trái là màn hình Quét kho 1 sản phẩm trên 1.680+ SP thật, hiển thị thanh trọng số QCA-Gate và điểm Cross-Encoder CE. "
             "Bên phải là màn hình Gom cụm & so giá sản phẩm: dán nhanh hoặc tải CSV/Excel, AI tự gom nhóm cùng sản phẩm xếp từ giá rẻ nhất "
@@ -1159,7 +1145,7 @@ def build_pptx() -> Path:
         "4.2. Tiện ích Shopee/Lazada & Tự học Liên tục 4 người",
         BADGE_P4, ICTU_MID,
         notes=(
-            "[Nguyễn Tuấn Vũ — 1 phút]\n"
+            "[Nguyễn Tuấn Vũ]\n"
             "Để dùng thực tế ngay trên sàn, nhóm xây dựng tiện ích Chrome/Edge Manifest V3 (bản v2.3). "
             "Bấm 1 chạm trên trang tìm kiếm Shopee/Lazada là tự quét hàng chục shop, gom bảng giá rẻ nhất nổi ngay góc màn hình. "
             "Đặc biệt, khi cả 4 thành viên lướt web, dữ liệu tự kết nối ngầm về 1 máy chủ chung (không cần dán link) "
@@ -1200,7 +1186,7 @@ def build_pptx() -> Path:
         "4.3. Duyệt tiến độ 5 giai đoạn — Nhóm 14 (100%)",
         BADGE_P4, ICTU_MID,
         notes=(
-            "[Nguyễn Tuấn Vũ — 45 giây]\n"
+            "[Nguyễn Tuấn Vũ]\n"
             "Cả 5 giai đoạn của Nhóm 14 đều hoàn thành 100%, đóng gói đầy đủ mã nguồn sạch trên GitHub "
             "cùng bộ 28/28 bài kiểm thử tự động pytest đạt toàn bộ."
         ),
@@ -1237,7 +1223,7 @@ def build_pptx() -> Path:
         "4.4. Kết luận & Hướng phát triển",
         BADGE_P4, ICTU_MID,
         notes=(
-            "[Nguyễn Tuấn Vũ — 45 giây]\n"
+            "[Nguyễn Tuấn Vũ]\n"
             "Tổng kết 4 chỉ số nổi bật nhất: F1 = 0,9643 trên ABO sạch, F1 = 0,9841 trên 8 miền OOD hoàn toàn mới của v2.5, "
             "F1 = 100% khi gom cụm 33 tin đa sàn có nhiễu, và 28/28 bài test tự động xanh. "
             "Nhóm cũng đề xuất rõ 3 hướng phát triển tiếp theo cho quy mô công nghiệp."
@@ -1329,18 +1315,17 @@ def build_script_and_qa() -> Tuple[Path, Path]:
 **Đề tài:** Nghiên cứu mô hình đối khớp sản phẩm đa phương thức thích nghi với nhiễu dữ liệu trong thương mại điện tử (**NAM-PM v2.5**)  
 **Nhóm 14 — Học phần Học máy (ICTU 2026) — GVHD: TS. Trần Quang Quý**  
 **Bố cục slide:** 22 Slide chuẩn phông ICTU (`Phông pp-ictu.pptx`), **mỗi thành viên lên đúng 1 lượt liên mạch** (chỉ chuyển mic đúng 3 lần).  
-**Tổng thời lượng đề xuất:** ~15 phút thuyết trình + 3 phút Demo trực tiếp + Q&A.
 
 ---
 
 ## PHẦN 1: PHÂN CÔNG 4 LƯỢT THUYẾT TRÌNH NỐI TIẾP (22 SLIDE)
 
-| Lượt | Thành viên | MSSV | Slide liền mạch | Thời lượng | Trọng tâm cần nắm chắc | Câu Q&A phụ trách |
-| :---: | :--- | :---: | :---: | :---: | :--- | :---: |
-| **Lượt 1** | **Dương Công Lực** | `DTC235200479` | **Slide 1 – 7** *(bìa + lộ trình + Phần 1)* | ~4 phút | Đặt vấn đề, 4 dạng nhiễu, CLIP/GMU/SCE, kiến trúc lõi QCA-Gate & **nâng cấp 5 tầng NAM-PM v2.5** | Câu **3, 5, 11, 12** |
-| **Lượt 2** | **Lê Thanh An** *(Trưởng nhóm)* | `DTC235200003` | **Slide 8 – 12** *(Phần 2)* | ~3,5 phút | Kiểm toán 0% rò rỉ (loại 33 mã trùng ABO), benchmark 8 mô hình (95% CI), Stress-test 0%→50% & biểu đồ **QCA-Gate** | Câu **1, 2, 4** |
-| **Lượt 3** | **Lê Mạnh Thắng** | `DTC235200866` | **Slide 13 – 16** *(Phần 3)* | ~3 phút | Nhiễu nhãn 0%→30% (+3,47%), phân tích lỗi & 4 Case Studies, Lazada VN Zero-Shot & **8 miền OOD v2.5** (`F1 0,9841`) | Câu **6, 7, 8, 9** |
-| **Lượt 4** | **Nguyễn Tuấn Vũ** | `DTC235200996` | **Slide 17 – 22 + Demo** *(Phần 4)* | ~4,5 phút + Demo | Web Workbench & Gom cụm, Extension Shopee/Lazada `v2.3`, Tự học liên tục, Tiến độ 5 GĐ, Kết luận & **chạy Demo trực tiếp** | Câu **9, 10, 12** |
+| Lượt | Thành viên | MSSV | Slide liền mạch | Trọng tâm cần nắm chắc | Câu Q&A phụ trách |
+| :---: | :--- | :---: | :---: | :--- | :---: |
+| **Lượt 1** | **Dương Công Lực** | `DTC235200479` | **Slide 1 – 7** *(bìa + lộ trình + Phần 1)* | Đặt vấn đề, 4 dạng nhiễu, CLIP/GMU/SCE, kiến trúc lõi QCA-Gate & **nâng cấp 5 tầng NAM-PM v2.5** | Câu **3, 5, 11, 12** |
+| **Lượt 2** | **Lê Thanh An** *(Trưởng nhóm)* | `DTC235200003` | **Slide 8 – 12** *(Phần 2)* | Kiểm toán 0% rò rỉ (loại 33 mã trùng ABO), benchmark 8 mô hình (95% CI), Stress-test 0%→50% & biểu đồ **QCA-Gate** | Câu **1, 2, 4** |
+| **Lượt 3** | **Lê Mạnh Thắng** | `DTC235200866` | **Slide 13 – 16** *(Phần 3)* | Nhiễu nhãn 0%→30% (+3,47%), phân tích lỗi & 4 Case Studies, Lazada VN Zero-Shot & **8 miền OOD v2.5** (`F1 0,9841`) | Câu **6, 7, 8, 9** |
+| **Lượt 4** | **Nguyễn Tuấn Vũ** | `DTC235200996` | **Slide 17 – 22 + Demo** *(Phần 4)* | Web Workbench & Gom cụm, Extension Shopee/Lazada `v2.3`, Tự học liên tục, Tiến độ 5 GĐ, Kết luận & **chạy Demo trực tiếp** | Câu **9, 10, 12** |
 
 ### Câu nối chuyển mic giữa 4 lượt
 - **Lực kết thúc Slide 7 → gọi An:** *"Đó là toàn bộ thiết kế kiến trúc từ NAM-PM lõi đến bản nâng cấp 5 tầng v2.5. Sau đây bạn **Lê Thanh An** sẽ trình bày Phần 2: kiểm toán dữ liệu và các bài Stress-test nhiễu đầu vào."*
@@ -1350,7 +1335,7 @@ def build_script_and_qa() -> Tuple[Path, Path]:
 
 ---
 
-## PHẦN 2: KỊCH BẢN CHẠY DEMO TRỰC TIẾP NAM-PM v2.5 (3 PHÚT)
+## PHẦN 2: KỊCH BẢN CHẠY DEMO TRỰC TIẾP NAM-PM v2.5
 
 1. **Chuẩn bị trước giờ bảo vệ 5 phút:** Bấm đúp `Mo_App_ThucTe_Nhom14.bat` (mở sẵn `http://127.0.0.1:8000`) và mở sẵn 1 tab tìm kiếm Shopee đã cài `chrome_extension` bản mới.
 2. **Màn 1 — So sánh cặp 1-vs-1 (chứng minh QCA-Gate):**
