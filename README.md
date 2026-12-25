@@ -202,7 +202,7 @@ Trong tab **Học liên tục (v2)** có sẵn 3 nút tải xuống (mã hóa UT
 ├── data/vn_lazada/                 # 1.495 sản phẩm thật Lazada VN (ảnh + chỉ mục vector dựng sẵn)
 ├── tests/                          # Bộ kiểm thử tự động (pytest) cho SKU, Brand Verifier, OOD & Continual Learning
 ├── report_latex/                   # Báo cáo khoa học LaTeX (main.pdf biên tập giọng văn tự nhiên, 36/36 trích dẫn IEEE)
-├── presentation/                   # 22 slide chuẩn ICTU chia 4 lượt nối tiếp (Lực→An→Thắng→Vũ) + kịch bản & 12 câu Q&A
+├── presentation/                   # 21 slide chuẩn ICTU chia 4 lượt nối tiếp (Lực→An→Thắng→Vũ) + kịch bản & 12 câu Q&A
 ├── report/                         # Báo cáo duyệt tiến độ 5 giai đoạn (.docx / .md)
 ├── figures/                        # Biểu đồ thực nghiệm độ phân giải cao
 └── results/                        # Số liệu thực nghiệm JSON/CSV

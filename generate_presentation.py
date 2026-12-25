@@ -570,96 +570,7 @@ def build_pptx() -> Path:
     )
 
     # ==================================================================
-    # SLIDE 2: Phân công 4 phần trình bày nối tiếp (Overview Map)
-    # ==================================================================
-    s2 = _add_slide(
-        prs,
-        "Nội dung báo cáo & Phân công 4 lượt nối tiếp (Nhóm 14)",
-        notes=(
-            "[Lượt 1 — Dương Công Lực giới thiệu bố cục]\n"
-            "Mỗi thành viên của Nhóm 14 sẽ lên trình bày đúng 1 lượt liên mạch từ đầu đến cuối:\n"
-            "- Phần 1 (Slide 3–7): Em là Dương Công Lực — Đặt vấn đề và kiến trúc NAM-PM v2.5.\n"
-            "- Phần 2 (Slide 8–12): Bạn Lê Thanh An (Trưởng nhóm) — Kiểm toán dữ liệu và Stress-test nhiễu đầu vào.\n"
-            "- Phần 3 (Slide 13–16): Bạn Lê Mạnh Thắng — Nhiễu nhãn, phân tích lỗi và kiểm chứng 8 miền OOD.\n"
-            "- Phần 4 (Slide 17–22): Bạn Nguyễn Tuấn Vũ — Ứng dụng thực tế Shopee/Lazada, tự học liên tục, chạy Demo sống và tổng kết."
-        ),
-    )
-
-    team_cards = [
-        ("LƯỢT 1", "Dương Công Lực", "DTC235200479 · Thành viên", "Slide 3 – 7",
-         ["Đặt vấn đề & 4 dạng nhiễu", "Cơ sở lý thuyết CLIP", "Kiến trúc lõi QCA-Gate", "Nâng cấp v2.5 (5 tầng)"],
-         ICTU_BLUE, ICTU_LIGHT),
-        ("LƯỢT 2", "Lê Thanh An", "DTC235200003 · Trưởng nhóm", "Slide 8 – 12",
-         ["Dữ liệu & 0% rò rỉ", "So sánh 8 mô hình (CI)", "Stress-test 0% → 50%", "Hành vi cổng QCA-Gate"],
-         ICTU_GREEN, GREEN_TINT),
-        ("LƯỢT 3", "Lê Mạnh Thắng", "DTC235200866 · Thành viên", "Slide 13 – 16",
-         ["Chống nhiễu nhãn 30%", "Phân tích lỗi & 4 Case", "Sàn Lazada VN 2024", "8 miền OOD chống học vẹt"],
-         ICTU_GOLD, GOLD_TINT),
-        ("LƯỢT 4", "Nguyễn Tuấn Vũ", "DTC235200996 · Thành viên", "Slide 17 – 22",
-         ["Web Workbench & Gom cụm", "Extension v2.3 & Tự học", "Tiến độ 5 giai đoạn", "Kết luận + Demo sống"],
-         ICTU_MID, ICTU_LIGHT),
-    ]
-    for i, (turn, name, sub, srange, items, acc, tint) in enumerate(team_cards):
-        lx = 0.42 + i * 2.34
-        _add_rect(s2, lx, 0.80, 2.16, 3.44, fill=WHITE, line=acc, line_pt=1.2, rounded=False)
-        _add_rect(s2, lx, 0.80, 2.16, 0.42, fill=acc, line=None, rounded=False)
-        tb_top = s2.shapes.add_textbox(Inches(lx + 0.08), Inches(0.84), Inches(2.00), Inches(0.34))
-        tf_top = tb_top.text_frame
-        tf_top.vertical_anchor = MSO_ANCHOR.MIDDLE
-        p = tf_top.paragraphs[0]
-        p.alignment = PP_ALIGN.CENTER
-        r = p.add_run()
-        r.text = f"{turn}  ·  {srange}"
-        r.font.name = FONT_MAIN
-        r.font.size = PptPt(10.0)
-        r.font.bold = True
-        r.font.color.rgb = WHITE
-
-        tb_n = s2.shapes.add_textbox(Inches(lx + 0.10), Inches(1.30), Inches(1.96), Inches(0.62))
-        tf_n = tb_n.text_frame
-        tf_n.word_wrap = True
-        pn = tf_n.paragraphs[0]
-        pn.alignment = PP_ALIGN.CENTER
-        rn = pn.add_run()
-        rn.text = name
-        rn.font.name = FONT_MAIN
-        rn.font.size = PptPt(13.0)
-        rn.font.bold = True
-        rn.font.color.rgb = acc
-        ps = tf_n.add_paragraph()
-        ps.alignment = PP_ALIGN.CENTER
-        rs = ps.add_run()
-        rs.text = sub
-        rs.font.name = FONT_MAIN
-        rs.font.size = PptPt(8.5)
-        rs.font.color.rgb = MUTED
-
-        _add_rect(s2, lx + 0.18, 1.98, 1.80, 0.03, fill=GREY_LINE, line=None, rounded=False)
-
-        tb_b = s2.shapes.add_textbox(Inches(lx + 0.14), Inches(2.14), Inches(1.88), Inches(1.90))
-        tf_b = tb_b.text_frame
-        tf_b.word_wrap = True
-        tf_b.margin_left = tf_b.margin_right = tf_b.margin_top = tf_b.margin_bottom = 0
-        for idx, it in enumerate(items):
-            pi = tf_b.paragraphs[0] if idx == 0 else tf_b.add_paragraph()
-            pi.space_after = PptPt(13)
-            ri = pi.add_run()
-            ri.text = f"•  {it}"
-            ri.font.name = FONT_MAIN
-            ri.font.size = PptPt(10.5)
-            ri.font.color.rgb = DARK
-
-        if i < 3:
-            _add_arrow_right(s2, lx + 2.18, 2.38, 0.15, 0.22, color=ICTU_MID)
-
-    _add_pill(
-        s2, 0.42, 4.42, 9.16, 0.44,
-        "Bố cục trình bày:  4 lượt nối tiếp (mỗi thành viên trình bày trọn vẹn 1 phần)  ·  Demo trực tiếp  ·  Hỏi đáp (Q&A)",
-        fill=ICTU_LIGHT, fg=ICTU_BLUE, font_sz=10.5,
-    )
-
-    # ==================================================================
-    # PHẦN 1 — DƯƠNG CÔNG LỰC (Slide 3 → 7)
+    # PHẦN 1 — DƯƠNG CÔNG LỰC (Slide 2 → 6)
     # ==================================================================
     BADGE_P1 = "PHẦN 1 · DƯƠNG CÔNG LỰC"
     _add_section_divider(
@@ -862,7 +773,7 @@ def build_pptx() -> Path:
     _add_section_divider(
         prs, "02",
         "Kiểm toán dữ liệu\n& Stress-Test nhiễu đầu vào",
-        "Lê Thanh An", "DTC235200003", "Trưởng nhóm · Dữ liệu & Thực nghiệm",
+        "Lê Thanh An", "DTC235200003", "Thành viên · Dữ liệu & Thực nghiệm",
         [
             "Bộ dữ liệu ABO / Lazada VN & Kiểm toán 0% rò rỉ",
             "So sánh 8 mô hình trên tập sạch (95% Bootstrap CI)",
@@ -1314,24 +1225,24 @@ def build_script_and_qa() -> Tuple[Path, Path]:
 
 **Đề tài:** Nghiên cứu mô hình đối khớp sản phẩm đa phương thức thích nghi với nhiễu dữ liệu trong thương mại điện tử (**NAM-PM v2.5**)  
 **Nhóm 14 — Học phần Học máy (ICTU 2026) — GVHD: TS. Trần Quang Quý**  
-**Bố cục slide:** 22 Slide chuẩn phông ICTU (`Phông pp-ictu.pptx`), **mỗi thành viên lên đúng 1 lượt liên mạch** (chỉ chuyển mic đúng 3 lần).  
+**Bố cục slide:** 21 Slide chuẩn phông ICTU (`Phông pp-ictu.pptx`), **mỗi thành viên lên đúng 1 lượt liên mạch** (chỉ chuyển mic đúng 3 lần).  
 
 ---
 
-## PHẦN 1: PHÂN CÔNG 4 LƯỢT THUYẾT TRÌNH NỐI TIẾP (22 SLIDE)
+## PHẦN 1: PHÂN CÔNG 4 LƯỢT THUYẾT TRÌNH NỐI TIẾP (21 SLIDE)
 
 | Lượt | Thành viên | MSSV | Slide liền mạch | Trọng tâm cần nắm chắc | Câu Q&A phụ trách |
 | :---: | :--- | :---: | :---: | :--- | :---: |
-| **Lượt 1** | **Dương Công Lực** | `DTC235200479` | **Slide 1 – 7** *(bìa + lộ trình + Phần 1)* | Đặt vấn đề, 4 dạng nhiễu, CLIP/GMU/SCE, kiến trúc lõi QCA-Gate & **nâng cấp 5 tầng NAM-PM v2.5** | Câu **3, 5, 11, 12** |
-| **Lượt 2** | **Lê Thanh An** *(Trưởng nhóm)* | `DTC235200003` | **Slide 8 – 12** *(Phần 2)* | Kiểm toán 0% rò rỉ (loại 33 mã trùng ABO), benchmark 8 mô hình (95% CI), Stress-test 0%→50% & biểu đồ **QCA-Gate** | Câu **1, 2, 4** |
-| **Lượt 3** | **Lê Mạnh Thắng** | `DTC235200866` | **Slide 13 – 16** *(Phần 3)* | Nhiễu nhãn 0%→30% (+3,47%), phân tích lỗi & 4 Case Studies, Lazada VN Zero-Shot & **8 miền OOD v2.5** (`F1 0,9841`) | Câu **6, 7, 8, 9** |
-| **Lượt 4** | **Nguyễn Tuấn Vũ** | `DTC235200996` | **Slide 17 – 22 + Demo** *(Phần 4)* | Web Workbench & Gom cụm, Extension Shopee/Lazada `v2.3`, Tự học liên tục, Tiến độ 5 GĐ, Kết luận & **chạy Demo trực tiếp** | Câu **9, 10, 12** |
+| **Lượt 1** | **Dương Công Lực** | `DTC235200479` | **Slide 1 – 6** *(bìa + Phần 1)* | Đặt vấn đề, 4 dạng nhiễu, CLIP/GMU/SCE, kiến trúc lõi QCA-Gate & **nâng cấp 5 tầng NAM-PM v2.5** | Câu **3, 5, 11, 12** |
+| **Lượt 2** | **Lê Thanh An** | `DTC235200003` | **Slide 7 – 11** *(Phần 2)* | Kiểm toán 0% rò rỉ (loại 33 mã trùng ABO), benchmark 8 mô hình (95% CI), Stress-test 0%→50% & biểu đồ **QCA-Gate** | Câu **1, 2, 4** |
+| **Lượt 3** | **Lê Mạnh Thắng** | `DTC235200866` | **Slide 12 – 15** *(Phần 3)* | Nhiễu nhãn 0%→30% (+3,47%), phân tích lỗi & 4 Case Studies, Lazada VN Zero-Shot & **8 miền OOD v2.5** (`F1 0,9841`) | Câu **6, 7, 8, 9** |
+| **Lượt 4** | **Nguyễn Tuấn Vũ** | `DTC235200996` | **Slide 16 – 21 + Demo** *(Phần 4)* | Web Workbench & Gom cụm, Extension Shopee/Lazada `v2.3`, Tự học liên tục, Tiến độ 5 GĐ, Kết luận & **chạy Demo trực tiếp** | Câu **9, 10, 12** |
 
 ### Câu nối chuyển mic giữa 4 lượt
-- **Lực kết thúc Slide 7 → gọi An:** *"Đó là toàn bộ thiết kế kiến trúc từ NAM-PM lõi đến bản nâng cấp 5 tầng v2.5. Sau đây bạn **Lê Thanh An** sẽ trình bày Phần 2: kiểm toán dữ liệu và các bài Stress-test nhiễu đầu vào."*
-- **An kết thúc Slide 12 → gọi Thắng:** *"Như vậy QCA-Gate thích nghi rất tốt trước nhiễu đầu vào. Tiếp theo bạn **Lê Mạnh Thắng** sẽ trình bày Phần 3 về chống chịu nhiễu nhãn, phân tích các ca lỗi thực tế và kiểm chứng 8 miền OOD."*
-- **Thắng kết thúc Slide 16 → gọi Vũ:** *"Để chứng minh hệ thống vận hành mượt mà ngoài thực tế Shopee/Lazada, sau đây bạn **Nguyễn Tuấn Vũ** sẽ trình bày Phần 4, tổng kết dự án và chạy Demo trực tiếp."*
-- **Vũ kết thúc Slide 22:** *"Em xin cảm ơn thầy Trần Quang Quý và các bạn đã lắng nghe. Sau đây em xin chạy Demo trực tiếp NAM-PM v2.5 và cả nhóm rất mong nhận được câu hỏi góp ý từ thầy ạ!"*
+- **Lực kết thúc Slide 6 → gọi An:** *"Đó là toàn bộ thiết kế kiến trúc từ NAM-PM lõi đến bản nâng cấp 5 tầng v2.5. Sau đây bạn **Lê Thanh An** sẽ trình bày Phần 2: kiểm toán dữ liệu và các bài Stress-test nhiễu đầu vào."*
+- **An kết thúc Slide 11 → gọi Thắng:** *"Như vậy QCA-Gate thích nghi rất tốt trước nhiễu đầu vào. Tiếp theo bạn **Lê Mạnh Thắng** sẽ trình bày Phần 3 về chống chịu nhiễu nhãn, phân tích các ca lỗi thực tế và kiểm chứng 8 miền OOD."*
+- **Thắng kết thúc Slide 15 → gọi Vũ:** *"Để chứng minh hệ thống vận hành mượt mà ngoài thực tế Shopee/Lazada, sau đây bạn **Nguyễn Tuấn Vũ** sẽ trình bày Phần 4, tổng kết dự án và chạy Demo trực tiếp."*
+- **Vũ kết thúc Slide 21:** *"Em xin cảm ơn thầy Trần Quang Quý và các bạn đã lắng nghe. Sau đây em xin chạy Demo trực tiếp NAM-PM v2.5 và cả nhóm rất mong nhận được câu hỏi góp ý từ thầy ạ!"*
 
 ---
 
@@ -1376,7 +1287,7 @@ def build_script_and_qa() -> Tuple[Path, Path]:
 ### Câu 8: *Nếu CẢ ảnh lẫn tiêu đề của cùng một tin đăng đều bị phá hủy hoàn toàn thì mô hình xử lý thế nào?*
 > **Trả lời chuẩn:** Khi cả hai phương thức cùng mất thông tin, đây là giới hạn lý thuyết của mọi mô hình 2 kênh. Hướng giải quyết là bổ sung phương thức thứ 3 (thuộc tính bảng: giá bán, mã vạch GTIN, dung tích, thương hiệu) kết hợp ước lượng độ bất định (*Conformal / Temperature Scaling*) để tự động chuyển các ca bất định cao cho kiểm duyệt viên.
 
-### Câu 9: *Ca lỗi combo 3 chai vs 1 chai dầu xả (Slide 15) giải quyết ra sao?*
+### Câu 9: *Ca lỗi combo 3 chai vs 1 chai dầu xả (Slide 14) giải quyết ra sao?*
 > **Trả lời chuẩn:** Ở bản v1, biểu diễn toàn cục của CLIP kém nhạy với chữ số đóng gói nhỏ (`Pack of 3` vs `1 chai`). Trong **bản v2.5**, nhóm đã khắc phục triệt để bằng việc tích hợp **`RapidOCR`** đọc chữ bao bì (tự kích hoạt khi tiêu đề ngắn hoặc dài toàn spam) kết hợp tầng kiểm định **`Brand / SKU / Combo Verifier`** bắt tường minh các mẫu `combo 2`, `x2`, `set 3`, mã model và thương hiệu khác nhau.
 
 ### Câu 10: *Mô hình có chạy được trên hệ thống TMĐT hàng triệu sản phẩm theo thời gian thực không?*
@@ -1425,7 +1336,7 @@ def build_script_and_qa() -> Tuple[Path, Path]:
 def main() -> None:
     pptx_path = build_pptx()
     md_path, docx_path = build_script_and_qa()
-    print(f"[Presentation] Built ICTU 4-Presenter Deck (22 slides): {pptx_path}")
+    print(f"[Presentation] Built ICTU 4-Presenter Deck (21 slides): {pptx_path}")
     print(f"[Presentation] Built Speaking Script & 12 Q&A: {md_path} | {docx_path}")
 
 
