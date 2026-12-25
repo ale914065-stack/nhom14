@@ -161,8 +161,14 @@ Trong tab **Học liên tục (v2)** có sẵn 3 nút tải xuống (mã hóa UT
 | **33 tin đăng đa sàn hỗn độn có nhiễu** *(Banner + Spam + Thiếu ảnh/chữ)* | **F1 = 100.0% · ARI = 1.000** *(16/16 cụm chuẩn)* | F1 = 74.5% · ARI = 0.732 | **+25.5% F1** |
 | **File CSV mẫu 16 dòng** *(Shopee + Lazada + Tiki)* | **Precision = 100.0% · F1 = 94.7% · ARI = 0.943** | F1 = 66.7% · ARI = 0.635 | **+28.1% F1** |
 
-### Kiểm định bộ lọc thương hiệu, OOD & Học liên tục (NAM-PM v2)
-- Kiểm định chéo 64 cặp OOD & xung đột thương hiệu / phân loại (`tests/`): **100% pass**.
+### Kiểm định tổng quát hóa & chống học vẹt (`NAM-PM v2.5` — `results/part4_generalization_report.json`)
+| Kịch bản kiểm chứng | `v1` / Naive | `NAM-PM v2.5` | Ghi chú |
+|---|---:|---:|---|
+| **Unseen Lazada VN (1.489 SP, tách SP)** | AUC `0.9106` · F1 `0.8212` | **AUC `0.9966` · F1 `0.9624`** | Sibling FPR chỉ **`1.35%`** |
+| **LOCO ngành `electronic` (3.590 cặp)** | F1 `0.8410` | **F1 `0.9315`** | **`+9.05%`** dù bỏ cả ngành khỏi Train |
+| **8 miền OOD hoàn toàn mới (64 cặp)** | F1 `0.3243` · FPR `93.8%` | **F1 `0.9841` · Prec `100%`** | **`+65.98%`**, Sibling FPR = **`0.0%`**, ECE `0.0157` |
+
+- Toàn bộ bộ kiểm thử tự động (`tests/`): **`28/28` pytest passed** (gồm `test_part6_intelligence_v25.py` cho Zero-Shot Brand Verifier, Combo/Multi-pack, Smart OCR, Diagonal Fisher EWC & Holdout Gate, và Cloud Pull–Merge–Push).
 - Chu kỳ tự học liên tục thực tế (`auto-cycle` trên Live Data Lake): nâng cấp thành công phiên bản mới trong ~1.6s trên GPU (`T0 AUC: 0.9963 → 0.9968`, không suy giảm kiến thức cũ; `T_new AUC: 0.9423 → 0.9808`).
 
 ---
@@ -195,8 +201,8 @@ Trong tab **Học liên tục (v2)** có sẵn 3 nút tải xuống (mã hóa UT
 ├── checkpoints/                    # Trọng số huấn luyện sẵn (M8_NAM_PM_v2, M7, M4, t0_replay_buffer...)
 ├── data/vn_lazada/                 # 1.495 sản phẩm thật Lazada VN (ảnh + chỉ mục vector dựng sẵn)
 ├── tests/                          # Bộ kiểm thử tự động (pytest) cho SKU, Brand Verifier, OOD & Continual Learning
-├── report_latex/                   # Báo cáo khoa học LaTeX đầy đủ (main.pdf, 36 trích dẫn IEEE)
-├── presentation/                   # Slide thuyết trình ICTU & kịch bản hỏi đáp Q&A
+├── report_latex/                   # Báo cáo khoa học LaTeX (main.pdf biên tập giọng văn tự nhiên, 36/36 trích dẫn IEEE)
+├── presentation/                   # 22 slide chuẩn ICTU chia 4 lượt nối tiếp (Lực→An→Thắng→Vũ) + kịch bản & 12 câu Q&A
 ├── report/                         # Báo cáo duyệt tiến độ 5 giai đoạn (.docx / .md)
 ├── figures/                        # Biểu đồ thực nghiệm độ phân giải cao
 └── results/                        # Số liệu thực nghiệm JSON/CSV

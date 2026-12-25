@@ -439,7 +439,7 @@ def run_multimodal_clustering(
                 pv_price = records[v].get("price_num")
                 if (not has_conf) and pu and pv_price and pu >= 1000 and pv_price >= 1000:
                     p_ratio = max(pu, pv_price) / float(max(min(pu, pv_price), 1))
-                    if p_ratio >= 5.5 and p_cal < 0.80:
+                    if (p_ratio >= 10.0) or (p_ratio >= 5.5 and p_cal < 0.80):
                         p_cal = round(p_cal * 0.42, 4)
                         has_conf = True
                         aud["has_conflict"] = True
